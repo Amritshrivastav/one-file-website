@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One File Website</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: #172026;
+      background: #f5f7f4;
+    }
+
+    a {
+      color: inherit;
+      font-weight: 700;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px clamp(18px, 4vw, 54px);
+      background: #ffffff;
+      border-bottom: 1px solid #dce5df;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: #245c4f;
+      border-radius: 8px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.94rem;
+    }
+
+    nav a,
+    nav button,
+    .button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 750;
+      text-decoration: none;
+      background: #e8efe9;
+      color: #172026;
+      cursor: pointer;
+    }
+
+    nav .primary,
+    .button.primary {
+      background: #245c4f;
+      color: #ffffff;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 420px);
+      gap: clamp(28px, 6vw, 76px);
+      align-items: center;
+      padding: clamp(44px, 7vw, 92px) clamp(18px, 4vw, 54px);
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 0 0 18px;
+      font-size: clamp(2.35rem, 6vw, 5.4rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 0 28px;
+      color: #4d5d56;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .panel {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #dce5df;
+      border-radius: 8px;
+      box-shadow: 0 20px 55px rgba(23, 32, 38, 0.1);
+      overflow: hidden;
+    }
+
+    .panel-top {
+      min-height: 128px;
+      padding: 24px;
+      color: #ffffff;
+      background:
+        linear-gradient(rgba(20, 76, 66, 0.72), rgba(20, 76, 66, 0.72)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80") center/cover;
+    }
+
+    .panel-top h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      letter-spacing: 0;
+    }
+
+    .panel-top p {
+      margin: 0;
+      color: #edf8f2;
+      line-height: 1.5;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #31413a;
+      font-size: 0.92rem;
+      font-weight: 750;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #cdd8d1;
+      border-radius: 8px;
+      padding: 12px 13px;
+      font: inherit;
+      color: #172026;
+      background: #fbfcfb;
+    }
+
+    input:focus {
+      border-color: #245c4f;
+      outline: 3px solid rgba(36, 92, 79, 0.14);
+    }
+
+    .message {
+      margin: 0;
+      padding: 11px 13px;
+      border-radius: 8px;
+      color: #1e4d42;
+      background: #e5f3ec;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .message.error {
+      color: #7a2431;
+      background: #fae7ea;
+    }
+
+    .switch {
+      margin: 0;
+      color: #52645b;
+      text-align: center;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding: 0 clamp(18px, 4vw, 54px) 58px;
+    }
+
+    .feature {
+      min-height: 150px;
+      padding: 22px;
+      background: #ffffff;
+      border: 1px solid #dce5df;
+      border-radius: 8px;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: #53645d;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding: 22px clamp(18px, 4vw, 54px);
+      color: #64736d;
+      background: #ffffff;
+      border-top: 1px solid #dce5df;
+    }
+
+    @media (max-width: 840px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <span class="mark">W</span>
+        One File Website
+      </div>
+      <nav id="nav"></nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Build your place on the web.</h1>
+          <p>A clean, responsive website packed into one HTML file, complete with register and login screens for a Netlify-ready demo.</p>
+          <div class="actions" id="actions"></div>
+        </div>
+
+        <aside class="panel" id="panel"></aside>
+      </section>
+
+      <section class="features">
+        <article class="feature">
+          <strong>Responsive Layout</strong>
+          <p>The page adapts neatly from phone screens to desktop displays.</p>
+        </article>
+        <article class="feature">
+          <strong>Demo Auth Flow</strong>
+          <p>Register, login, and logout are handled in the browser for static hosting.</p>
+        </article>
+        <article class="feature">
+          <strong>Netlify Ready</strong>
+          <p>It deploys as a simple static site with no build step required.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>Made with one file: index.html</footer>
+  </div>
+
+  <script>
+    const storageKey = "one-file-users";
+    const sessionKey = "one-file-session";
+    const state = {
+      mode: "login",
+      message: "",
+      isError: false,
+    };
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(storageKey) || "{}");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(storageKey, JSON.stringify(users));
+    }
+
+    function getCurrentUser() {
+      const email = localStorage.getItem(sessionKey);
+      const users = getUsers();
+      return email ? users[email] : null;
+    }
+
+    async function hashPassword(password) {
+      const data = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest)).map((value) => value.toString(16).padStart(2, "0")).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      state.message = "";
+      state.isError = false;
+      render();
+    }
+
+    function setMessage(message, isError) {
+      state.message = message;
+      state.isError = isError;
+      render();
+    }
+
+    function logout() {
+      localStorage.removeItem(sessionKey);
+      setMode("login");
+    }
+
+    async function register(event) {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = String(form.get("name") || "").trim();
+      const email = String(form.get("email") || "").trim().toLowerCase();
+      const password = String(form.get("password") || "");
+
+      if (!name || !email || password.length < 6) {
+        setMessage("Please fill all fields correctly.", true);
+        return;
+      }
+
+      const users = getUsers();
+      if (users[email]) {
+        setMessage("That email is already registered.", true);
+        return;
+      }
+
+      users[email] = { name, email, password: await hashPassword(password) };
+      saveUsers(users);
+      state.mode = "login";
+      setMessage("Account created. You can login now.", false);
+    }
+
+    async function login(event) {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const email = String(form.get("email") || "").trim().toLowerCase();
+      const password = String(form.get("password") || "");
+      const users = getUsers();
+      const account = users[email];
+
+      if (!account || account.password !== await hashPassword(password)) {
+        setMessage("Invalid email or password.", true);
+        return;
+      }
+
+      localStorage.setItem(sessionKey, email);
+      state.message = "";
+      state.isError = false;
+      render();
+    }
+
+    function renderAuthPanel() {
+      const isRegister = state.mode === "register";
+      const title = isRegister ? "Create Account" : "Welcome Back";
+      const copy = isRegister
+        ? "Register once and your account is ready in this browser."
+        : "Login with the account you created in this browser.";
+      const switchText = isRegister
+        ? 'Already have an account? <a href="#" data-mode="login">Login</a>'
+        : 'New here? <a href="#" data-mode="register">Create an account</a>';
+
+      return `
+        <div class="panel-top">
+          <h2>${title}</h2>
+          <p>${copy}</p>
+        </div>
+        <form id="auth-form">
+          ${state.message ? `<p class="message ${state.isError ? "error" : ""}">${escapeHtml(state.message)}</p>` : ""}
+          ${isRegister ? '<label>Name<input name="name" type="text" placeholder="Your name" required minlength="2"></label>' : ""}
+          <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" placeholder="At least 6 characters" required minlength="6"></label>
+          <button class="button primary" type="submit">${isRegister ? "Register" : "Login"}</button>
+          <p class="switch">${switchText}</p>
+        </form>
+      `;
+    }
+
+    function renderDashboard(user) {
+      return `
+        <div class="panel-top">
+          <h2>Your Dashboard</h2>
+          <p>You are logged in as ${escapeHtml(user.email)}.</p>
+        </div>
+        <form id="logout-form">
+          <p class="message">Account ready. This demo stores users in your browser.</p>
+          <button class="button primary" type="submit">Logout</button>
+        </form>
+      `;
+    }
+
+    function render() {
+      const user = getCurrentUser();
+      const nav = document.querySelector("#nav");
+      const actions = document.querySelector("#actions");
+      const panel = document.querySelector("#panel");
+
+      nav.innerHTML = user
+        ? `<a href="#">Home</a><span>Hi, ${escapeHtml(user.name)}</span><button type="button" data-action="logout">Logout</button>`
+        : `<a href="#">Home</a><button type="button" data-mode="login">Login</button><button class="primary" type="button" data-mode="register">Register</button>`;
+
+      actions.innerHTML = user
+        ? '<button class="button primary" type="button">Dashboard Ready</button>'
+        : '<button class="button primary" type="button" data-mode="register">Get Started</button><button class="button" type="button" data-mode="login">Sign In</button>';
+
+      panel.innerHTML = user ? renderDashboard(user) : renderAuthPanel();
+
+      document.querySelectorAll("[data-mode]").forEach((element) => {
+        element.addEventListener("click", (event) => {
+          event.preventDefault();
+          setMode(element.dataset.mode);
+        });
+      });
+
+      document.querySelectorAll("[data-action='logout'], #logout-form").forEach((element) => {
+        element.addEventListener("click", (event) => {
+          event.preventDefault();
+          logout();
+        });
+      });
+
+      const authForm = document.querySelector("#auth-form");
+      if (authForm) {
+        authForm.addEventListener("submit", state.mode === "register" ? register : login);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
